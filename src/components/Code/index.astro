@@ -79,20 +79,9 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
 ]
 ---
 
-{
-    code &&
-        (is_spec ? (
-            <aside>
-                <section class="na-watermark">
-                    <Code
-                        code={code}
-                        lang={lang}
-                        themes={themes}
-                        transformers={transformers}
-                    />
-                </section>
-            </aside>
-        ) : (
+{code &&
+    (is_spec ? (
+        <aside>
             <section class="na-watermark">
                 <Code
                     code={code}
@@ -101,8 +90,17 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
                     transformers={transformers}
                 />
             </section>
-        ))
-}
+        </aside>
+    ) : (
+        <section class="na-watermark">
+            <Code
+                code={code}
+                lang={lang}
+                themes={themes}
+                transformers={transformers}
+            />
+        </section>
+    ))}
 
 <style>
     aside {
@@ -121,15 +119,71 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
 
     section {
         --border-radius-watermark: var(--border-radius-lg);
+        --background-watermark: url("../../assets/watermark.svg");
     }
 </style>
 
 <style is:global>
     /* .line.diff.add */
     /* .line.diff.remove */
+    @property --glint-angle {
+        syntax: "<angle>";
+        inherits: false;
+        initial-value: 0deg;
+    }
+
     .highlighted-word {
         border: 2pt solid oklch(var(--primary-3));
         border-radius: var(--border-radius-sm);
+
+        /* --black 与 primary 高档随主题对调：深色是高光，浅色是暗斑 */
+        @media (prefers-reduced-motion: no-preference) {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -2pt;
+                padding: 2pt;
+                border-radius: inherit;
+                background: conic-gradient(
+                    from var(--glint-angle),
+                    oklch(var(--black)) 0deg,
+                    oklch(var(--primary-10)) 28deg,
+                    transparent 74deg 360deg
+                );
+                pointer-events: none;
+                filter: drop-shadow(0 0 2px oklch(var(--primary-9)));
+                -webkit-mask:
+                    linear-gradient(#000 0 0) content-box,
+                    linear-gradient(#000 0 0);
+                -webkit-mask-composite: xor;
+                mask:
+                    linear-gradient(#000 0 0) content-box,
+                    linear-gradient(#000 0 0);
+                mask-composite: exclude;
+                animation: highlighted-word-glint 2.8s linear infinite;
+            }
+        }
+    }
+
+    @keyframes highlighted-word-glint {
+        0% {
+            --glint-angle: 0deg;
+            opacity: 0;
+        }
+        12% {
+            opacity: 1;
+        }
+        62% {
+            --glint-angle: 360deg;
+            opacity: 1;
+        }
+        78%,
+        100% {
+            --glint-angle: 360deg;
+            opacity: 0;
+        }
     }
 
     body:has(.na-pre-components-spec) {

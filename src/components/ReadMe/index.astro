@@ -55,17 +55,17 @@ import dedent from "dedent"
         target="_blank"
     >
         npm
-    </a> ，可以從源程式碼自订構建（
+    </a>{" "}
+    ，可以從源程式碼自订構建（
     <code class="na-code">/dist/all.js</code>或按需 ）放置在自己專案的
-    <code class="na-code na-code-no-bg">assets</code>
-    或
-    <code class="na-code na-code-no-bg">public</code> 目錄中， 或者直接拷貝到自己的專案
+    <code class="na-code na-code-no-bg">assets</code>或
+    <code class="na-code na-code-no-bg">public</code> 目錄中，
+    或者直接拷貝到自己的專案
 </p>
 
 <p class="na-paragraph text-decoration-line">
-    分支 <code class="na-code na-code-no-bg">#prepare</code> 安裝時觸發自動構建, 在ts的裝飾器默認開啓之前是<b
-        >必須</b
-    >的
+    分支 <code class="na-code na-code-no-bg">#prepare</code> 安裝時觸發自動構建,
+    在ts的裝飾器默認開啓之前是<b>必須</b>的
 </p>
 
 <p class="na-paragraph">
@@ -137,7 +137,17 @@ import dedent from "dedent"
 
 <p class="na-paragraph">
     按需須要單獨宣告，如 (
-    <code class="na-code">import "@nanarino/lit/dist/Pagination/index.js"</code>
+    <code class="na-code">
+        import "@nanarino/
+        <wbr />
+        lit/
+        <wbr />
+        dist/
+        <wbr />
+        Pagination/
+        <wbr />
+        index.js"
+    </code>
     以使用 <code class="na-code na-code-no-bg">{`<na-pagination />`}</code>)
 </p>
 
@@ -166,6 +176,13 @@ import dedent from "dedent"
 <style>
     .na-code-no-bg {
         --background-color-code: 0 0 0 / 0;
+    }
+    /* 行内 code 默认 nowrap，长路径在窄屏会把页面撑出横向滚动条 */
+    .na-paragraph .na-code {
+        @media screen and (max-width: 1024px) {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
     }
     .na-link-space {
         margin: 0 0.25em;
