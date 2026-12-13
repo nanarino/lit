@@ -1,0 +1,52 @@
+---
+import colors from "./colors"
+
+interface Props {
+    /** 不傳時隨機uuid */
+    id?: string
+    name?: string
+    ariaLabel?: string
+    class?: string
+    style?: Record<string, any> | string
+}
+const props = Astro.props
+const name: string = props.name ?? "color"
+const ariaLabel: string = props.ariaLabel ?? name
+let uuid: string
+if (!props.id) {
+    uuid = crypto.randomUUID()
+}
+---
+
+<select
+    id={props.id ?? uuid!}
+    class={`na-select ${props.class || ""}`}
+    name={name}
+    aria-label={ariaLabel}
+    style={props.style}
+>
+    <button>
+        {/* workaround: @astrojs/compiler-rs 會錯誤移除 </selectedcontent> 閉合標籤，待上游修復後還原 */}
+        <Fragment set:html="<selectedcontent></selectedcontent>" />
+        <iconify-icon icon="line-md:chevron-down"></iconify-icon>
+    </button>
+    <option value="" style="filter: grayscale(100%)">
+        default
+    </option>
+    {colors.map(color => (
+        <option
+            data-primary
+            value={`oklch(var(--${color}-6))`}
+            style={`--hue-primary: var(--hue-${color})`}
+        >
+            {color}
+        </option>
+    ))}
+</select>
+<style>
+    /* workaround: 配合上方 set:html，待上游修復後還原為 selectedcontent + iconify-icon */
+    button > iconify-icon {
+        font-size: 1em;
+        color: oklch(var(--gray-6));
+    }
+</style>

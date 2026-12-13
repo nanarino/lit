@@ -10,4 +10,6 @@ export * from "./Dropdown"
 
 export * from "./IframeTabs"
 
+export * from "./Marquee"
+
 export * from "./Pagination"

@@ -1,7 +1,7 @@
 {
     "name": "@nanarino/lit",
     "type": "module",
-    "version": "2.0.5",
+    "version": "2.0.6",
     "main": "./dist/all.js",
     "scripts": {
         "dev": "astro dev --host",
@@ -31,18 +31,18 @@
         "lit": "^3.3.3"
     },
     "devDependencies": {
-        "@fontsource/jetbrains-mono": "^5.3.0",
+        "@fontsource/jetbrains-mono": "^5.3.1",
         "@holy-two/data-theme": "^0.0.7",
-        "@microsoft/api-extractor": "^7.60.1",
-        "@shikijs/transformers": "^4.6.0",
-        "@types/node": "^24.19.2",
-        "astro": "^7.4.7",
+        "@microsoft/api-extractor": "^7.61.0",
+        "@shikijs/transformers": "^4.6.1",
+        "@types/node": "^24.19.5",
+        "astro": "^7.5.1",
         "css-doodle": "^0.42.6",
         "dedent": "^1.7.2",
         "iconify-icon": "^2.3.0",
         "style-to-object": "^1.0.14",
         "unplugin-dts": "1.0.0-beta.6",
-        "vite": "^8.3.6"
+        "vite": "^8.4.2"
     },
     "pnpm": {
         "overrides": {

@@ -1,0 +1,103 @@
+---
+import App from "@/layouts/app.astro"
+import ColorSelector from "@/components/ColorSelector/index.astro"
+---
+
+<App title="跑馬燈">
+    <script>
+        import "@/lib/Marquee"
+    </script>
+    <section>
+        <!-- hover-pause  懸停暫停，默認關；寫上即開啟 -->
+        <!-- speed        滾動速度，像素/秒 -->
+        <!-- limit        循環隊列上限。0：來一條播一條，沒消息時元素透明 -->
+        <na-marquee hover-pause speed={80}></na-marquee>
+        <form>
+            <input
+                class="na-input"
+                type="text"
+                name="content"
+                required
+                placeholder="輸入內容"
+                autocomplete="off"
+            />
+            <ColorSelector aria-label="文字顏色" />
+            <button class="na-button" type="submit" data-primary>
+                確認發送
+            </button>
+        </form>
+    </section>
+    <script>
+        import type { Marquee } from "@/lib/Marquee"
+        async function onload() {
+            // code-ignore-start
+            const loadingElements = document.querySelectorAll(":not(:defined)")
+            const tags = new Set([...loadingElements].map(ele => ele.localName))
+            await Promise.all(
+                [...tags].map(tag => customElements.whenDefined(tag)),
+            )
+            // code-ignore-end
+            const form = document.querySelector<HTMLFormElement>("form")!
+            const input = form.elements.namedItem("content") as HTMLInputElement
+            const marquee = document.querySelector<Marquee>("na-marquee")
+            if (!marquee || form.dataset.bound) return
+            form.dataset.bound = ""
+            form.addEventListener("submit", event => {
+                event.preventDefault()
+                const data = new FormData(form)
+                const content = `${data.get("content") ?? ""}`.trim()
+                if (!content) return
+                const paragraph = document.createElement("p")
+                paragraph.className = "na-paragraph"
+                paragraph.style.margin = "0"
+                const color = `${data.get("color") ?? ""}`
+                if (color) paragraph.style.color = color
+                paragraph.textContent = content
+                marquee.push(paragraph)
+                input.value = ""
+                input.focus()
+            })
+        }
+
+        // code-ignore-start
+        document.addEventListener("astro:after-swap", e => {
+            if (e.target) {
+                const pathname = (e.target as Document).location.pathname
+                const base = import.meta.env.BASE_URL
+                const component = pathname
+                    .replace(RegExp(`^${base}`), "")
+                    .replace(/\/$/, "")
+                if (component === "na-marquee") onload()
+            }
+        })
+        // code-ignore-end
+
+        onload()
+    </script>
+</App>
+
+<style>
+    :root:has(na-marquee) {
+        margin-top: calc(
+            2rem - var(--space-section, 2rem) - var(--font-offset-parent, 4px)
+        );
+    }
+    section {
+        padding: var(--space-section, 2rem);
+    }
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        input {
+            flex: 1;
+            min-width: 12rem;
+        }
+    }
+    na-marquee {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+</style>
