@@ -115,11 +115,22 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
             padding-right: 5em;
             margin: 0;
         }
+
+        &:has(:global(.na-pre-components-spec)) .na-watermark {
+            --border-radius-watermark: var(--border-radius-lg);
+        }
     }
 
-    section {
-        --border-radius-watermark: var(--border-radius-lg);
+    section.na-watermark {
+        --border-radius-watermark: var(--border-radius-md);
         --background-watermark: url("../../assets/watermark.svg");
+        /* 伪元素全屏固定，由代码块自身裁切为蒙版，兼容 iOS Safari */
+        clip-path: inset(0 round var(--border-radius-watermark));
+
+        &::after {
+            position: fixed;
+            border-radius: 0;
+        }
     }
 </style>
 

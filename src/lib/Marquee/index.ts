@@ -2,7 +2,7 @@ import { type PropertyValues, html, css, LitElement } from "lit"
 import { customElement, property, query } from "lit/decorators.js"
 
 export interface MarqueeProps {
-    /** 懸停時暫停，默認關。寫上 `hover-pause` 即開啟 */
+    /** 懸停時暫停，默認關。寫上 `hover-pause` 即開啓 */
     "hover-pause"?: boolean
     /** 滾動速度，像素/秒，默認 80 */
     speed?: number
