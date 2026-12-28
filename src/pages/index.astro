@@ -156,39 +156,22 @@ const base = import.meta.env.BASE_URL
                 height: 6em;
                 padding: 1.5em;
                 mix-blend-mode: difference;
+                :root:where([data-theme="light"]) & {
+                    filter: hue-rotate(150deg);
+                }
             }
         }
     }
 
     a.clover :global(path) {
         transition: 0.3s;
-
-        :root:where([data-theme="light"]) & {
-            --pinkpurple-6: var(--green-6);
-        }
-
         &:hover {
-            --pinkpurple-6: var(--lime-6);
             transform: scale(1.05) translate(-12px, -12px);
         }
     }
 
     a.lit :global(svg) {
         transition: 0.3s;
-
-        :root:where([data-theme="light"]) & {
-            --magenta-5: var(--green-3);
-            --pinkpurple-5: var(--green-7);
-            --magenta-7: var(--green-5);
-            --pinkpurple-7: var(--green-9);
-            &:hover {
-                --magenta-5: var(--lime-3);
-                --pinkpurple-5: var(--yellow-7);
-                --magenta-7: var(--lime-5);
-                --pinkpurple-7: var(--yellow-9);
-            }
-        }
-
         &:hover {
             --magenta-5: var(--blue-3);
             --pinkpurple-5: var(--cyan-7);
