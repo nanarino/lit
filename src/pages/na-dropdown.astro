@@ -19,7 +19,7 @@ import App from "@/layouts/app.astro"
     </script>
     <section>
         <!-- `closetarget="[type=submit]"` 自訂點擊内部時自動關閉條件 -->
-        <!-- `closesoon="true"` 點擊内部時 立即關閉（該處係 astro 的 [attr] 渲染為 [attr="true"]🫡）-->
+        <!-- `closesoon="true"` 點擊内部時 立即關閉（該處係 astro 的 [attr] 渲染爲 [attr="true"]🫡）-->
         <na-dropdown closetarget="[type=submit]" closesoon>
             <button class="na-button"> 連絡先 </button>
             <button class="na-button" slot="dropdown" type="submit">
@@ -136,10 +136,6 @@ import App from "@/layouts/app.astro"
         display: flex;
         flex-direction: column;
         align-items: start;
-    }
-
-    hr {
-        width: 100%;
     }
 
     iconify-icon {

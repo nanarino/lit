@@ -30,7 +30,7 @@ pnpm build
 
 ## 利用
 
-先決條件是引入 `@nanarino/stylus`，以 `astro` 為例
+先決條件是引入 `@nanarino/stylus`，以 `astro` 爲例
 
 ```shell
 pnpm i @nanarino/stylus
@@ -64,13 +64,13 @@ import ChienChiaF from "@/assets/fonts/ChienChia-F.styl?url"
 pnpm install @nanarino/lit
 ```
 
-為了減小包體積，樣式是額外注入的
+爲了減小包體積，樣式是額外注入的
 
 實際上這裏利用的 `LitElement.prototype.styles` 就是原生的 `shadowRoot.adoptedStyleSheets` (不可用時回退)
 
 ```ts
 // @/scripts/client/init
-// import 立即註冊元件 作為副作用
+// import 立即註冊元件 作爲副作用
 import { NanarinoLitComponent } from "@nanarino/lit/dist/all.js"
 // 或按需:
 import { NanarinoLitComponent } from "@nanarino/lit/dist/base"

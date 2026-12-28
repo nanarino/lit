@@ -1,5 +1,5 @@
 import { NanarinoLitComponent } from "../base"
-import { html, css } from "lit"
+import { html, css, type PropertyValues } from "lit"
 import { customElement, property } from "lit/decorators.js"
 
 export interface CurrentMomentProps {
@@ -17,22 +17,71 @@ export class CurrentMoment
     private timer?: number
 
     @property({ attribute: "locales", type: String })
-    locales: Intl.LocalesArgument = "zh-CN"
+    locales?: Intl.LocalesArgument
 
-    refresh() {
+    private getHtmlLang(): string {
+        const doc =
+            this.ownerDocument ??
+            (typeof document !== "undefined" ? document : undefined)
+        const ownLang = doc?.documentElement?.lang?.trim()
+        if (ownLang) return ownLang
+
+        let win: Window | null | undefined = doc?.defaultView
+        try {
+            while (win && win.parent && win.parent !== win) {
+                win = win.parent
+                try {
+                    const parentLang =
+                        win.document?.documentElement?.lang?.trim()
+                    if (parentLang) return parentLang
+                } catch {
+                    // Cross-origin parent cannot expose document; keep climbing
+                }
+            }
+        } catch {
+            // Ignore restricted environment access errors
+        }
+
+        return ""
+    }
+
+    private resolveLocales(): Intl.LocalesArgument {
+        if (typeof this.locales === "string") {
+            const trimmed = this.locales.trim()
+            if (trimmed) return trimmed
+        } else if (Array.isArray(this.locales)) {
+            if (this.locales.length > 0) return this.locales
+        } else if (this.locales) {
+            return this.locales
+        }
+        return this.getHtmlLang() || "en"
+    }
+
+    private updateMoment() {
         const now = new Date()
-        this.date = now.toLocaleDateString(this.locales, {
+        const locales = this.resolveLocales()
+        this.date = now.toLocaleDateString(locales, {
             month: "long",
             day: "numeric",
         })
-        this.time = now.toLocaleTimeString(this.locales, {
+        this.time = now.toLocaleTimeString(locales, {
             hour: "2-digit",
             minute: "2-digit",
         })
-        this.weekday = now.toLocaleDateString(this.locales, {
+        this.weekday = now.toLocaleDateString(locales, {
             weekday: "long",
         })
+    }
+
+    refresh() {
+        this.updateMoment()
         this.requestUpdate()
+    }
+
+    protected willUpdate(changed: PropertyValues): void {
+        if (changed.has("locales")) {
+            this.updateMoment()
+        }
     }
 
     constructor() {

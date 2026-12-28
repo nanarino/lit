@@ -4,11 +4,11 @@ import { customElement, property, query } from "lit/decorators.js"
 export interface MarqueeProps {
     /** 懸停時暫停，默認關。寫上 `hover-pause` 即開啓 */
     "hover-pause"?: boolean
-    /** 滾動速度，像素/秒，默認 80 */
+    /** 滚動速度，像素/秒，默認 80 */
     speed?: number
     /**
      * 循環隊列上限。
-     * `0`：來一條播一條，沒有待播內容時元素透明。
+     * `0`：來一條播一條，没有待播内容時元素透明。
      * 大於 `0`：播過一次的消息留在循環隊列，超出時丟掉最舊的。
      */
     limit?: number
@@ -29,12 +29,12 @@ interface Active {
 }
 
 /**
- * 同一行並排滾動。新消息一律從視口最右側進入，不貼着上一條。
+ * 同一行並排滚動。新消息一律從視口最右側進入，不貼着上一條。
  *
- * push → 未播放隊列。空閒立刻開播；還沒入畫的循環重播會被換下。
+ * push → 未播放隊列。空閒立刻開播；還没入畫的循環重播會被換下。
  * 第一次播放中的不打斷，新消息排在它後面。
  * 完全離開左緣且 limit > 0，才進入循環隊列；超出上限時從最舊的一頭刪。
- * 未播放隊列空了才回到循環隊列。limit 為 0 時不保留，沒有待播內容則宿主透明。
+ * 未播放隊列空了才回到循環隊列。limit 爲 0 時不保留，没有待播内容則宿主透明。
  */
 @customElement("na-marquee")
 export class Marquee extends LitElement implements MarqueeProps {
@@ -58,7 +58,7 @@ export class Marquee extends LitElement implements MarqueeProps {
     @query(".track")
     private track!: HTMLDivElement
 
-    /** 一次都沒被播放 */
+    /** 一次都没被播放 */
     private fresh: Entry[] = []
     /** 已經播過，按推入順序，最舊在前 */
     private loop: Entry[] = []
@@ -185,7 +185,7 @@ export class Marquee extends LitElement implements MarqueeProps {
     }
 
     /**
-     * 尾巴還沒入畫、且是循環重播時，把它讓給新消息。
+     * 尾巴還没入畫、且是循環重播時，把它讓給新消息。
      * 已經入畫的，以及還在第一次播放的，都不打斷。
      */
     private dropUnseenLoopTail() {

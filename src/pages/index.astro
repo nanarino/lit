@@ -81,10 +81,8 @@ const base = import.meta.env.BASE_URL
         }
 
         css-doodle {
-            border-bottom: 8px dotted oklch(var(--black));
             position: absolute;
             inset: 0;
-            bottom: -8px;
         }
 
         h1,
@@ -133,7 +131,7 @@ const base = import.meta.env.BASE_URL
 
     @keyframes doodle-exit {
         to {
-            transform: translateY(-100%);
+            opacity: 0;
         }
     }
 
